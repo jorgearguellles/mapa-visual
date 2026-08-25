@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>De Psique a Wundt</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* ============ Tokens ============ */
+  :root {
+    --paper: #f1ead9;
+    --paper-raised: #f8f3e7;
+    --ink: #2b2318;
+    --ink-soft: #6b5f4c;
+    --ink-faint: #948a76;
+    --rule: #dccfae;
+    --rule-strong: #c7b98f;
+
+    --sepia: #8a4b22;
+    --sepia-ink: #5c3216;
+    --sepia-soft: #f2e2c9;
+    --sepia-line: #a9662f;
+
+    --prussian: #1f5566;
+    --prussian-ink: #16404d;
+    --prussian-soft: #dcebe8;
+    --prussian-line: #2c7488;
+
+    --trunk-bg: #241f2e;
+    --trunk-ink: #f1ead9;
+    --trunk-ring: #3a3348;
+
+    --accent: #b8862b;
+    --shadow: 0 1px 2px rgba(43,35,24,.06), 0 6px 20px -8px rgba(43,35,24,.25);
+    --focus-ring: 0 0 0 3px rgba(184,134,43,.45);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #171310;
+      --paper-raised: #1f1a15;
+      --ink: #ece3d0;
+      --ink-soft: #b6a98d;
+      --ink-faint: #7d735d;
+      --rule: #3a3020;
+      --rule-strong: #4d4028;
+
+      --sepia: #e0975b;
+      --sepia-ink: #f2c396;
+      --sepia-soft: #2c2113;
+      --sepia-line: #c97f43;
+
+      --prussian: #7ec3d4;
+      --prussian-ink: #a9dbe6;
+      --prussian-soft: #112325;
+      --prussian-line: #4a95a8;
+
+      --trunk-bg: #ece3d0;
+      --trunk-ink: #201a2b;
+      --trunk-ring: #d8cbab;
+
+      --accent: #e0ac4a;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px -10px rgba(0,0,0,.6);
+      --focus-ring: 0 0 0 3px rgba(224,172,74,.55);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #171310;
+    --paper-raised: #1f1a15;
+    --ink: #ece3d0;
+    --ink-soft: #b6a98d;
+    --ink-faint: #7d735d;
+    --rule: #3a3020;
+    --rule-strong: #4d4028;
+
+    --sepia: #e0975b;
+    --sepia-ink: #f2c396;
+    --sepia-soft: #2c2113;
+    --sepia-line: #c97f43;
+
+    --prussian: #7ec3d4;
+    --prussian-ink: #a9dbe6;
+    --prussian-soft: #112325;
+    --prussian-line: #4a95a8;
+
+    --trunk-bg: #ece3d0;
+    --trunk-ink: #201a2b;
+    --trunk-ring: #d8cbab;
+
+    --accent: #e0ac4a;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px -10px rgba(0,0,0,.6);
+    --focus-ring: 0 0 0 3px rgba(224,172,74,.55);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Libre Franklin', system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: clamp(20px, 4vw, 56px) clamp(16px, 4vw, 40px) 64px;
+  }
+
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; text-wrap: balance; margin: 0; }
+
+  a { color: inherit; }
+
+  /* ============ Masthead ============ */
+  .masthead {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 22px;
+    margin-bottom: 30px;
+  }
+  .eyebrow {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    display: flex;
+    align-items: center;
+    gap: .6em;
+    margin-bottom: 10px;
+  }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+
+  .masthead h1 {
+    font-size: clamp(28px, 4.4vw, 44px);
+    font-weight: 600;
+    line-height: 1.05;
+    max-width: 16ch;
+  }
+  .masthead h1 em { font-style: italic; font-weight: 500; color: var(--sepia); }
+
+  .masthead .lede {
+    margin: 14px 0 0;
+    max-width: 62ch;
+    color: var(--ink-soft);
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin-top: 18px;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+  .meta-row span b { color: var(--ink); font-weight: 500; }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .chip {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: .02em;
+    border: 1px solid var(--rule-strong);
+    background: var(--paper-raised);
+    color: var(--ink-soft);
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .chip:hover { border-color: var(--ink-faint); color: var(--ink); }
+  .chip:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  .chip[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .chip .sw { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:7px; vertical-align:1px; }
+  .chip.sepia .sw { background: var(--sepia); }
+  .chip.prussian .sw { background: var(--prussian); }
+
+  .jump {
+    display: flex;
+    gap: 18px;
+    margin-top: 14px;
+    font-size: 13px;
+  }
+  .jump a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px dotted var(--ink-faint); }
+  .jump a:hover { color: var(--ink); border-color: var(--ink); }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin-top: 18px;
+    padding: 12px 16px;
+    border: 1px dashed var(--rule-strong);
+    border-radius: 10px;
+    background: var(--paper-raised);
+  }
+  .legend div {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+  .legend b {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    flex: none;
+  }
+  .legend .mk { flex: none; font-size: 13px; line-height: 1; }
+  .legend .mk-root { color: var(--accent); }
+  .legend .mk-trunk { color: var(--ink-faint); }
+  .legend .mk-branch { color: var(--sepia); }
+  .legend .mk-leaf { color: var(--prussian); }
+
+  /* ============ Map layout: raíz → tronco → ramas → hojas ============ */
+  .map {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .tier-root { display: flex; justify-content: center; position: relative; z-index: 1; }
+  .tier-trunk {
+    position: relative;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .trunk-bar {
+    position: absolute;
+    top: 0; bottom: 0; left: 50%;
+    width: 2px;
+    background: var(--rule-strong);
+    transform: translateX(-50%);
+  }
+  .trunk-label {
+    position: relative;
+    z-index: 1;
+    background: var(--paper);
+    padding: 3px 12px;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .tier-branches {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px clamp(16px, 3vw, 44px);
+  }
+  .connectors {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .connectors path { fill: none; stroke-width: 1.6; }
+  .connectors .lk-trunk { stroke-width: 2.4; }
+  .connectors .lk-dashed { stroke-dasharray: 2 6; stroke-linecap: round; stroke-width: 1.8; }
+
+  .branch { position: relative; z-index: 1; min-width: 0; }
+
+  .branch-eyebrow {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 10.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 8px;
+  }
+  .branch-right .branch-eyebrow { text-align: right; }
+
+  .branch-header {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 1.25;
+    padding: 14px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    box-shadow: var(--shadow);
+  }
+  .branch-header:focus-visible { outline: none; box-shadow: var(--shadow), var(--focus-ring); }
+  .branch-left .branch-header { background: var(--sepia); color: #fbf3e8; }
+  .branch-right .branch-header { background: var(--prussian); color: #f2fafb; }
+  .branch-header .bh-sub {
+    display: block;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-weight: 400;
+    font-size: 11.5px;
+    letter-spacing: .05em;
+    opacity: .85;
+    margin-top: 4px;
+    text-transform: none;
+  }
+
+  .node-list { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+
+  .node { border-radius: 12px; background: var(--paper-raised); box-shadow: var(--shadow); overflow: hidden; }
+  .branch-left .node { border-left: 3px solid var(--sepia-line); }
+  .branch-right .node { border-right: 3px solid var(--prussian-line); }
+
+  .node-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    padding: 12px 14px;
+    font-family: inherit;
+    color: var(--ink);
+  }
+  .node-head:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 8px; }
+  .node-era {
+    flex: none;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 10.5px;
+    letter-spacing: .04em;
+    color: var(--ink-faint);
+    min-width: 6.4em;
+  }
+  .branch-right .node-era { text-align: right; order: 3; }
+  .node-title { flex: 1; font-weight: 600; font-size: 14.5px; line-height: 1.35; }
+  .node-chevron {
+    flex: none;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 1px solid var(--rule-strong);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .2s ease, background .2s ease;
+    color: var(--ink-soft);
+    font-size: 11px;
+  }
+  .branch-right .node-chevron { order: 1; }
+  .node-head[aria-expanded="true"] .node-chevron { transform: rotate(45deg); background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .node-detail-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s ease; }
+  .node-head[aria-expanded="true"] + .node-detail-wrap { grid-template-rows: 1fr; }
+  .node-detail { overflow: hidden; }
+  .node-detail p {
+    margin: 0;
+    padding: 0 16px 16px 16px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+  .node-detail cite { font-style: normal; color: var(--ink); }
+
+  /* Raíz */
+  .root-node {
+    width: min(440px, 100%);
+    background: var(--trunk-bg);
+    color: var(--trunk-ink);
+    border-radius: 18px;
+    padding: 24px 26px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--trunk-ring);
+  }
+  .root-node .tn-eyebrow {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .root-node h2 { font-size: 19px; line-height: 1.3; font-weight: 600; }
+  .root-node .tn-q {
+    margin-top: 12px;
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 1.5;
+    opacity: .88;
+  }
+
+  .continuity-label {
+    position: absolute;
+    z-index: 1;
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--ink-faint);
+    text-align: center;
+    width: 180px;
+    transform: translate(-50%, 0);
+    pointer-events: none;
+  }
+
+  /* Filtering states */
+  #map[data-filter="left"] .branch-right,
+  #map[data-filter="left"] .g-right,
+  #map[data-filter="left"] .g-trunk-right,
+  #map[data-filter="left"] .g-continuity { opacity: .16; }
+  #map[data-filter="right"] .branch-left,
+  #map[data-filter="right"] .g-left,
+  #map[data-filter="right"] .g-trunk-left,
+  #map[data-filter="right"] .g-continuity { opacity: .16; }
+  .branch, .connectors g { transition: opacity .25s ease; }
+
+  /* ============ Sources footer ============ */
+  .sources {
+    margin-top: 46px;
+    padding-top: 22px;
+    border-top: 1px solid var(--rule);
+  }
+  .sources h3 {
+    font-size: 13px;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .sources ol { margin: 0; padding-left: 1.2em; color: var(--ink-soft); font-size: 13.5px; line-height: 1.7; }
+  .sources li { margin-bottom: 6px; }
+  .sources a { color: var(--ink-soft); text-decoration-color: var(--rule-strong); }
+  .sources a:hover { color: var(--ink); }
+
+  /* ============ Mobile layout ============ */
+  @media (max-width: 860px) {
+    .connectors { display: none; }
+    .continuity-label { display: none; }
+    .tier-branches { grid-template-columns: 1fr; gap: 28px; }
+    .tier-trunk { height: 34px; }
+    .root-node { text-align: left; padding: 20px; }
+    .branch-right .branch-eyebrow { text-align: left; }
+    .node-era { min-width: 0; }
+    .branch-right .node-era { text-align: left; order: 0; }
+    .branch-right .node-chevron { order: 0; }
+    .jump { display: none; }
+    .legend { gap: 8px 16px; }
+  }
+</style>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="eyebrow"><span class="dot"></span>Fase 1 · Enfoques contemporáneos de la Psicología</div>
+    <h1>De Psique a Wundt: <em>mapa mental navegable</em></h1>
+    <p class="lede">
+      ¿Cómo han contribuido la evolución histórica y los fundamentos epistemológicos de la Psicología
+      a la construcción de los enfoques contemporáneos? Un recorrido en dos ramas —el origen filosófico
+      y mítico, y el debate epistemológico que sigue abierto hoy— tejido a partir de dos fuentes.
+    </p>
+    <div class="meta-row">
+      <span><b>Estudiante</b> Jorge Arias Argüelles</span>
+      <span><b>Grupo</b> 402537622</span>
+      <span><b>Tutora</b> Jazmín Alejandra Martínez Castillo</span>
+    </div>
+    <nav class="jump" aria-label="Ir a sección">
+      <a href="#branch-left">↳ Raíces filosóficas y míticas</a>
+      <a href="#branch-right">↳ Debate epistemológico contemporáneo</a>
+    </nav>
+    <div class="controls" role="group" aria-label="Filtrar por rama">
+      <button class="chip" data-filter="all" aria-pressed="true">Ver todo</button>
+      <button class="chip sepia" data-filter="left" aria-pressed="false"><span class="sw"></span>Raíces filosóficas</button>
+      <button class="chip prussian" data-filter="right" aria-pressed="false"><span class="sw"></span>Debate contemporáneo</button>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <div><b>Raíz</b><span>la pregunta orientadora, de donde parte todo</span></div>
+      <div><b>Tronco</b><span>lo que ambas ramas comparten: la pregunta por lo psicológico</span></div>
+      <div><b>Ramas</b><span>las dos líneas de pensamiento — mito/filosofía y ciencia</span></div>
+      <div><b>Hojas</b><span>cada hito o idea — toca una para leer el detalle</span></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="map" id="map" data-filter="all">
+      <svg class="connectors" id="connectors" aria-hidden="true"></svg>
+
+      <div class="tier-root">
+        <div class="root-node" id="trunk">
+          <div class="tn-eyebrow">Raíz · pregunta orientadora</div>
+          <h2>Fundamentos históricos y epistemológicos de la Psicología</h2>
+          <p class="tn-q">¿Cómo han contribuido la historia y la epistemología a construir los enfoques contemporáneos?</p>
+        </div>
+      </div>
+
+      <div class="tier-trunk" aria-hidden="true">
+        <span class="trunk-bar"></span>
+        <span class="trunk-label">tronco común</span>
+      </div>
+
+      <div class="tier-branches">
+        <section class="branch branch-left" id="branch-left" aria-label="Rama: Raíces filosóficas y míticas">
+          <div class="branch-eyebrow">Rama 1 de 2</div>
+          <button class="branch-header" id="head-left" type="button">
+            Raíces filosóficas y míticas
+            <span class="bh-sub">Ariza Picón (2020) — de la mitología a Kant</span>
+          </button>
+          <ol class="node-list" id="list-left"></ol>
+        </section>
+
+        <section class="branch branch-right" id="branch-right" aria-label="Rama: Debate epistemológico contemporáneo">
+          <div class="branch-eyebrow">Rama 2 de 2</div>
+          <button class="branch-header" id="head-right" type="button">
+            Debate epistemológico contemporáneo
+            <span class="bh-sub">Chala Trujillo (2020) — de Wundt al siglo XXI</span>
+          </button>
+          <ol class="node-list" id="list-right"></ol>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sources">
+    <h3>Fuentes</h3>
+    <ol>
+      <li>Ariza Picón, R. (2020). <em>Orígenes de la psicología: De la antigüedad a los albores de la edad moderna</em> (pp. 8–23). En <em>Debates emergentes en psicología</em> (Vol. 2). Sello Editorial UNAD. <a href="https://repository.unad.edu.co/handle/10596/45673" target="_blank" rel="noopener">repository.unad.edu.co/handle/10596/45673</a></li>
+      <li>Chala Trujillo, M. G. (2020). ¿Psicología o psicologías? Discusión permanente en su evolución y prospectiva. <em>Desbordes, 11</em>(1), 83–94. <a href="https://hemeroteca.unad.edu.co/index.php/desbordes/article/view/4049" target="_blank" rel="noopener">hemeroteca.unad.edu.co/index.php/desbordes/article/view/4049</a></li>
+    </ol>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var LEFT = [
+    { id: "l1", era: "Mitología, s. VIII a.C.", title: "El mito de Eros y Psique",
+      detail: "Apuleyo narra cómo Psique, tras perder y reconquistar a Eros, es hecha inmortal por Zeus. Ariza Picón (2020) señala este mito como el punto de partida simbólico de la palabra «psicología»: antes de existir un método para estudiar el alma, ya existía un relato para nombrarla — <cite>logos acerca de la psyché</cite>." },
+    { id: "l2", era: "Grecia, s. IV a.C.", title: "Platón: dualismo alma-cuerpo",
+      detail: "El alma es inmortal y se divide en tres partes jerárquicas —racional, irascible y concupiscible—, cada una asociada a una clase social y a un órgano del cuerpo. Cuerpo y alma son sustancias independientes (Ariza Picón, 2020)." },
+    { id: "l3", era: "Grecia, s. IV a.C.", title: "Aristóteles: el alma como función orgánica",
+      detail: "Discípulo de Platón y fundador del Liceo, Aristóteles rompe con el dualismo de su maestro: el alma no existe separada del cuerpo, es su función —tal como la vista es la función del ojo—, distinguiendo entre ser en acto y ser en potencia (Ariza Picón, 2020)." },
+    { id: "l4", era: "Edad Media", title: "San Agustín: el alma como memoria",
+      detail: "Obispo de Hipona, retoma a Platón: el alma es inmortal y su función última es el camino hacia el conocimiento de Dios. La memoria se convierte en la vía de acceso a uno mismo (Ariza Picón, 2020)." },
+    { id: "l5", era: "Edad Media", title: "Santo Tomás de Aquino: entendimiento y divinidad",
+      detail: "Adapta el sistema de Aristóteles a la teología cristiana: distingue el entendimiento humano —vinculado a lo divino— de las facultades meramente animales (Ariza Picón, 2020)." },
+    { id: "l6", era: "Racionalismo, s. XVII", title: "Descartes: cogito ergo sum",
+      detail: "Considerado el padre de la filosofía moderna, Descartes divide la realidad en <cite>res cogitans</cite> (sustancia pensante) y <cite>res extensa</cite> (materia inanimada): «pienso, luego existo» funda al sujeto en el acto mismo de pensar (Ariza Picón, 2020)." },
+    { id: "l7", era: "Ilustración, s. XVIII", title: "Kant: el objeto no es el alma, son los fenómenos",
+      detail: "Kant sostiene que la conciencia solo es cognoscible a través de la experiencia; el sujeto no puede ser observador y observado a la vez. El alma metafísica queda fuera del alcance científico — solo los fenómenos de la experiencia son investigables (Ariza Picón, 2020). Este giro epistemológico abre la puerta a la psicología como ciencia empírica." }
+  ];
+
+  var RIGHT = [
+    { id: "r1", era: "1879", title: "Nace el primer laboratorio experimental",
+      detail: "Wilhelm Wundt funda en Alemania el primer laboratorio de psicología experimental; su discípulo Titchener lo lleva a Estados Unidos. Comienza formalmente la psicología como ciencia (Chala Trujillo, 2020)." },
+    { id: "r2", era: "s. XIX – XX", title: "Se multiplican las escuelas",
+      detail: "Estructuralismo, funcionalismo, conductismo (Watson, 1913), psicoanálisis (Freud), Gestalt, humanismo, cognitivismo, psicología sistémica: cada corriente define su propio método (Chala Trujillo, 2020)." },
+    { id: "r3", era: "Debate epistemológico", title: "Objetos de estudio irreconciliables",
+      detail: "Para el conductismo, la conducta observable y medible; para el psicoanálisis, las motivaciones inconscientes; para la Gestalt, los fenómenos perceptuales. Distintos objetos producen distintas epistemologías (Kaulino y Stecher, 2008, como se citó en Chala Trujillo, 2020)." },
+    { id: "r4", era: "Ribes-Iñesta, 2009", title: "¿«La» psicología o «las» psicologías?",
+      detail: "Ribes-Iñesta (2009, como se citó en Chala Trujillo, 2020) sostiene que no existe una disciplina unificada: «las distintas psicologías difieren en su concepción de qué es lo psicológico, en cómo se estudia, y para qué y para quién se aplica ese conocimiento»." },
+    { id: "r5", era: "Finales s. XX", title: "Intentos de integración",
+      detail: "La psicología transpersonal —Wilber propone un «espectro de la consciencia»— y la propuesta de hablar de «estudios psicológicos» (Koch) buscan, sin lograrlo del todo, una mirada abarcadora (Chala Trujillo, 2020)." },
+    { id: "r6", era: "Yela, 1989", title: "Una ciencia «pletórica, frustrante y desunida»",
+      detail: "Yela (1989, como se citó en Chala Trujillo, 2020) resume el balance: la psicología crece sin cesar, pero cuanto más importante el asunto, más polémica la teoría. El debate permanece abierto en el siglo XXI." }
+  ];
+
+  function nodeHTML(n, side) {
+    return (
+      '<li class="node" id="node-' + n.id + '" data-side="' + side + '">' +
+        '<button class="node-head" type="button" aria-expanded="false" aria-controls="detail-' + n.id + '">' +
+          (n.era ? '<span class="node-era">' + n.era + '</span>' : '<span class="node-era"></span>') +
+          '<span class="node-title">' + n.title + '</span>' +
+          '<span class="node-chevron">+</span>' +
+        '</button>' +
+        '<div class="node-detail-wrap">' +
+          '<div class="node-detail" id="detail-' + n.id + '"><p>' + n.detail + '</p></div>' +
+        '</div>' +
+      '</li>'
+    );
+  }
+
+  var listLeft = document.getElementById("list-left");
+  var listRight = document.getElementById("list-right");
+  listLeft.innerHTML = LEFT.map(function (n) { return nodeHTML(n, "left"); }).join("");
+  listRight.innerHTML = RIGHT.map(function (n) { return nodeHTML(n, "right"); }).join("");
+
+  var map = document.getElementById("map");
+  var svg = document.getElementById("connectors");
+  var trunk = document.getElementById("trunk");
+  var headLeft = document.getElementById("head-left");
+  var headRight = document.getElementById("head-right");
+
+  function isMobile() { return window.matchMedia("(max-width: 860px)").matches; }
+
+  function edgePt(el, edge) {
+    var m = map.getBoundingClientRect();
+    var r = el.getBoundingClientRect();
+    if (edge === "top" || edge === "bottom") {
+      var xv = r.left - m.left + r.width / 2;
+      var yv = edge === "top" ? (r.top - m.top) : (r.bottom - m.top);
+      return { x: xv, y: yv };
+    }
+    var y = r.top - m.top + r.height / 2;
+    var x = edge === "right" ? (r.right - m.left) : (r.left - m.left);
+    return { x: x, y: y };
+  }
+
+  function curve(p1, p2) {
+    var dx = Math.max(28, (p2.x - p1.x) * 0.5);
+    return "M " + p1.x + " " + p1.y + " C " + (p1.x + dx) + " " + p1.y + ", " + (p2.x - dx) + " " + p2.y + ", " + p2.x + " " + p2.y;
+  }
+
+  function vcurve(p1, p2) {
+    var dy = Math.max(18, (p2.y - p1.y) * 0.55);
+    return "M " + p1.x + " " + p1.y + " C " + p1.x + " " + (p1.y + dy) + ", " + p2.x + " " + (p2.y - dy) + ", " + p2.x + " " + p2.y;
+  }
+
+  function svgPath(d, className) {
+    var p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", d);
+    p.setAttribute("class", className);
+    return p;
+  }
+
+  function svgDot(pt, r) {
+    var c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("cx", pt.x);
+    c.setAttribute("cy", pt.y);
+    c.setAttribute("r", r || 3.5);
+    c.setAttribute("fill", "currentColor");
+    c.setAttribute("stroke", "none");
+    return c;
+  }
+
+  function drawLines() {
+    if (isMobile()) { svg.innerHTML = ""; return; }
+    var m = map.getBoundingClientRect();
+    svg.setAttribute("width", m.width);
+    svg.setAttribute("height", m.height);
+    svg.setAttribute("viewBox", "0 0 " + m.width + " " + m.height);
+    svg.innerHTML = "";
+
+    var css = getComputedStyle(document.documentElement);
+    var sepiaLine = css.getPropertyValue("--sepia-line").trim();
+    var prussianLine = css.getPropertyValue("--prussian-line").trim();
+    var trunkRing = css.getPropertyValue("--trunk-ring").trim();
+    var faint = css.getPropertyValue("--ink-faint").trim();
+
+    var gTrunkL = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    gTrunkL.setAttribute("class", "g-trunk-left");
+    gTrunkL.setAttribute("stroke", sepiaLine);
+    var gTrunkR = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    gTrunkR.setAttribute("class", "g-trunk-right");
+    gTrunkR.setAttribute("stroke", prussianLine);
+    var gLeft = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    gLeft.setAttribute("class", "g-left");
+    gLeft.setAttribute("stroke", sepiaLine);
+    var gRight = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    gRight.setAttribute("class", "g-right");
+    gRight.setAttribute("stroke", prussianLine);
+    var gCont = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    gCont.setAttribute("class", "g-continuity");
+    gCont.setAttribute("stroke", faint);
+
+    var rootBottom = edgePt(trunk, "bottom");
+    var hLTop = edgePt(headLeft, "top");
+    var hRTop = edgePt(headRight, "top");
+    gTrunkL.appendChild(svgPath(vcurve(rootBottom, hLTop), "lk-trunk"));
+    gTrunkR.appendChild(svgPath(vcurve(rootBottom, hRTop), "lk-trunk"));
+    gTrunkL.appendChild(svgDot(hLTop, 3));
+    gTrunkR.appendChild(svgDot(hRTop, 3));
+
+    var hL = edgePt(headLeft, "right");
+    var hR = edgePt(headRight, "left");
+    var leftNodes = listLeft.querySelectorAll(".node");
+    leftNodes.forEach(function (el) {
+      var p2 = edgePt(el, "left");
+      gLeft.appendChild(svgPath(curve(hL, p2), "lk-branch"));
+    });
+    var rightNodes = listRight.querySelectorAll(".node");
+    rightNodes.forEach(function (el) {
+      var p2 = edgePt(el, "right");
+      gRight.appendChild(svgPath(curve(hR, p2), "lk-branch"));
+    });
+
+    if (leftNodes.length && rightNodes.length) {
+      var lastLeft = edgePt(leftNodes[leftNodes.length - 1], "right");
+      var firstRight = edgePt(rightNodes[0], "left");
+      gCont.appendChild(svgPath(curve(lastLeft, firstRight), "lk-dashed"));
+    }
+
+    [gTrunkL, gTrunkR, gLeft, gRight, gCont].forEach(function (g) { svg.appendChild(g); });
+  }
+
+  function animateLines() {
+    var start = performance.now();
+    function step(t) {
+      drawLines();
+      if (t - start < 320) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Expand / collapse
+  map.addEventListener("click", function (e) {
+    var btn = e.target.closest(".node-head");
+    if (!btn) return;
+    var expanded = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!expanded));
+    animateLines();
+  });
+
+  // Filters
+  var chips = document.querySelectorAll(".chip[data-filter]");
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+      chip.setAttribute("aria-pressed", "true");
+      map.setAttribute("data-filter", chip.getAttribute("data-filter"));
+    });
+  });
+
+  // Branch header click: expand all nodes in that branch
+  function wireHeader(headerEl, listEl) {
+    headerEl.addEventListener("click", function () {
+      var heads = listEl.querySelectorAll(".node-head");
+      var anyCollapsed = Array.prototype.some.call(heads, function (h) {
+        return h.getAttribute("aria-expanded") !== "true";
+      });
+      heads.forEach(function (h) { h.setAttribute("aria-expanded", anyCollapsed ? "true" : "false"); });
+      animateLines();
+    });
+  }
+  wireHeader(headLeft, listLeft);
+  wireHeader(headRight, listRight);
+
+  var resizeT;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeT);
+    resizeT = setTimeout(drawLines, 90);
+  });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(drawLines);
+  }
+  window.addEventListener("load", drawLines);
+  drawLines();
+})();
+</script>
+
+</body>
+</html>
